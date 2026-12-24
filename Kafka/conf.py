@@ -2,7 +2,17 @@
 from __future__ import annotations
 
 import os
+import sys
 import tempfile
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+import bootstrap
+
+bootstrap.activate()
 
 from cryptography.hazmat.primitives.serialization import (
     Encoding,

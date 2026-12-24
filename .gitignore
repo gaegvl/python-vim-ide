@@ -13,3 +13,7 @@ tags
 .pytest_cache/
 *.egg-info/
 dist/
+Kafka/dist-mail/
+Kafka/vendor/site-packages/
+Kafka/compare_report.html
+Kafka/compare_report.json
