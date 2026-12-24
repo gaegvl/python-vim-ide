@@ -15,6 +15,15 @@ import traceback
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+_ROOT = Path(__file__).resolve().parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+import bootstrap
+
+bootstrap.ensure_python()
+bootstrap.activate()
+
 from compare import compare_sources
 from reader import read_from_cluster, try_parse
 from report import write_reports

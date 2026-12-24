@@ -1,0 +1,20 @@
+Wheels for CPython 3.11 (work env: 3.11.17)
+
+Required:
+  kafka-python 2.2.21
+  fastavro 1.12.2
+  cryptography 46.0.7
+  oracledb 3.4.2
+  cffi 2.1.1
+  pycparser 3.12
+  typing_extensions 4.16.0
+
+Compression / crc (optional for Kafka):
+  lz4, python-snappy, cramjam, zstandard, crc32c
+
+Platforms:
+  win_amd64
+  manylinux2014_x86_64
+
+Refresh (internet): python fetch_wheels.py
+Deploy without pip: python unpack_from_email.py ...

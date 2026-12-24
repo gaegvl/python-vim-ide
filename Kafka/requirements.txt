@@ -1,0 +1,13 @@
+# Python 3.11.17. kafka-python 2.x keeps api_version_auto_timeout_ms.
+kafka-python==2.2.21
+fastavro==1.12.2
+cryptography>=42,<47
+oracledb>=2.5,<4
+cffi>=1.16
+pycparser>=2.21
+typing_extensions>=4.14
+lz4>=4.3
+python-snappy>=0.7
+cramjam>=2.8
+zstandard>=0.22
+crc32c>=2.3

@@ -2,9 +2,19 @@
 from __future__ import annotations
 
 import re
+import sys
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
+from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
+
+_ROOT = Path(__file__).resolve().parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+import bootstrap
+
+bootstrap.activate()
 
 _IDENT = re.compile(r"^[A-Za-z][A-Za-z0-9_$#]*$")
 

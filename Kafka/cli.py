@@ -11,6 +11,16 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
+
+_ROOT = Path(__file__).resolve().parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+import bootstrap
+
+bootstrap.ensure_python()
+bootstrap.activate()
 
 from conf import CLUSTERS
 from reader import read_from_cluster
