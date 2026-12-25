@@ -55,6 +55,8 @@ def download(extra: list[str]) -> None:
             "oracledb",
             "cffi",
             "pycparser",
+            "openpyxl==3.1.5",
+            "et-xmlfile",
             "--only-binary=:all:",
         ] + extra
         rc = run(cmd)
