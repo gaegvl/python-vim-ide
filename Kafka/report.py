@@ -295,6 +295,9 @@ def _render_pair(idx: int, pair: dict) -> str:
 
 
 _EXCEL_INVALID_SHEET = re.compile(r'[:\\/?*\[\]]')
+# openpyxl/Excel XML 1.0: нельзя писать управляющие символы кроме tab/lf/cr
+_EXCEL_ILLEGAL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+_EXCEL_CELL_MAX = 32767
 _FILL_MATCH = "E8F5E9"
 _FILL_DIFF = "FFEBEE"
 _FILL_PARTIAL = "FFF8E1"
@@ -324,6 +327,7 @@ def split_right_topic(topic: Any) -> Tuple[str, str, str]:
 def _sheet_title(pair: dict, used: set) -> str:
     _trakt, _service, table = split_right_topic(pair.get("правый_топик"))
     base = table or str(pair.get("название") or "пара")
+    base = _EXCEL_ILLEGAL_CHARS.sub("", base)
     base = _EXCEL_INVALID_SHEET.sub("_", base).strip() or "пара"
     base = base[:31]
     name = base
@@ -339,7 +343,14 @@ def _sheet_title(pair: dict, used: set) -> str:
 def _xlsx_text(v: Any) -> str:
     if v is None:
         return ""
-    return str(v)
+    if isinstance(v, bytes):
+        s = v.decode("utf-8", errors="replace")
+    else:
+        s = str(v)
+    s = _EXCEL_ILLEGAL_CHARS.sub("", s)
+    if len(s) > _EXCEL_CELL_MAX:
+        s = s[: _EXCEL_CELL_MAX - 3] + "..."
+    return s
 
 
 def _pair_columns(pair: dict) -> List[str]:
@@ -446,7 +457,12 @@ def _write_xlsx(payload: dict, path: Path) -> None:
         return PatternFill("solid", fgColor=hex_color)
 
     def paint(cell, value, *, header=False, color=None, bold=False):
-        cell.value = value
+        if isinstance(value, bool) or value is None:
+            cell.value = _xlsx_text(value)
+        elif isinstance(value, (int, float)):
+            cell.value = value
+        else:
+            cell.value = _xlsx_text(value)
         cell.alignment = wrap
         cell.border = thin
         if header:
@@ -593,7 +609,7 @@ def _write_xlsx(payload: dict, path: Path) -> None:
         ws.page_setup.fitToWidth = 1
         ws.page_setup.fitToHeight = 0
         ws.sheet_properties.pageSetUpPr.fitToPage = True
-        ws.oddHeader.left.text = "{0} / {1} / {2}".format(table, service, trakt)
+        ws.oddHeader.left.text = _xlsx_text("{0} / {1} / {2}".format(table, service, trakt))
 
     path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
