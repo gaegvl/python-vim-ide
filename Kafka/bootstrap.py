@@ -39,9 +39,11 @@ def _site_ready() -> bool:
     if not MARKER.is_file():
         return False
     try:
-        return MARKER.read_text(encoding="utf-8").strip() == _marker_text()
+        if MARKER.read_text(encoding="utf-8").strip() != _marker_text():
+            return False
     except OSError:
         return False
+    return (SITE / "kafka").is_dir() and (SITE / "openpyxl").is_dir()
 
 
 def activate(*, force_deploy: bool = False) -> Path:

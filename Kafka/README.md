@@ -10,7 +10,7 @@ Wheels лежат для Windows x64 и Linux x86_64.
 | Файл | Назначение |
 |---|---|
 | `cli.py` | чтение одного сообщения |
-| `compare_cli.py` | сравнение пар Kafka + Oracle |
+| `compare_cli.py` | сравнение пар Kafka + Oracle, отчёты HTML/JSON/Excel |
 | `bootstrap.py` | подключает локальные библиотеки |
 | `vendor/wheels/` | готовые wheel под cp311 |
 | `pack_for_email.py` | свернуть пакет в `.bin` / `.txt` |
@@ -26,6 +26,7 @@ Wheels лежат для Windows x64 и Linux x86_64.
 ```bat
 cd Kafka
 python compare_cli.py --config compare.json
+# рядом появятся compare_report.html, compare_report.json и compare_report.xlsx
 python cli.py --cluster A --topic T --key UUID --from-end 50000
 ```
 
@@ -55,7 +56,9 @@ python unpack_from_email.txt kafka-mail.txt
 python unpack_from_email.txt kafka-mail-part000.txt kafka-mail-part001.txt
 ```
 
-Распаковщик проверяет sha256, достаёт каталог `Kafka`, разворачивает wheels в рабочие пакеты и проверяет `import kafka, fastavro, cryptography, oracledb`.
+Распаковщик проверяет sha256, достаёт каталог `Kafka`, разворачивает wheels в рабочие пакеты и проверяет `import kafka, fastavro, cryptography, oracledb, openpyxl`.
+
+Excel: каждый объект (`pairs[]`) — отдельный лист. Имя листа = 3-я часть `right_topic` (`customer_form`). Вверху листа колонки Таблица / Микросервис / Тракт, ниже — то же сравнение, что в HTML.
 
 ## Обновить библиотеки
 

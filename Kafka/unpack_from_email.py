@@ -164,7 +164,7 @@ def verify_imports(kafka_dir: Path) -> None:
     sys.path.insert(0, str(site))
     sys.path.insert(0, str(kafka_dir))
     errors = []
-    for mod in ("kafka", "fastavro", "cryptography", "oracledb"):
+    for mod in ("kafka", "fastavro", "cryptography", "oracledb", "openpyxl"):
         try:
             __import__(mod)
             print("  OK import {0}".format(mod))
@@ -175,6 +175,7 @@ def verify_imports(kafka_dir: Path) -> None:
         die(
             "библиотеки развернулись, но импорт не прошёл.\n"
             "Проверьте, что wheels собраны под этот Python и ОС.\n"
+            "Для Excel нужен openpyxl из vendor/wheels.\n"
             + "\n".join(errors)
         )
 

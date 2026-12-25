@@ -8,6 +8,8 @@ Required:
   cffi 2.1.1
   pycparser 3.12
   typing_extensions 4.16.0
+  openpyxl 3.1.5
+  et-xmlfile 2.0.0
 
 Compression / crc (optional for Kafka):
   lz4, python-snappy, cramjam, zstandard, crc32c
